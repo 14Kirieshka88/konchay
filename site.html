@@ -12,8 +12,6 @@
             box-sizing: border-box;
         }
 
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
         :root {
             --cream: #f9f2e7;
             --warm-beige: #efe2d0;
@@ -60,7 +58,7 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.3;
+            opacity: 0.25;
         }
 
         /* ===== NAVIGATION ===== */
@@ -262,7 +260,6 @@
             line-height: 1.8;
         }
 
-        /* ===== КНОПКИ-НАПРАВЛЕНИЯ ===== */
         .nav-buttons {
             display: flex;
             flex-wrap: wrap;
@@ -459,7 +456,7 @@
             border: 1px solid rgba(255,255,255,0.3);
         }
 
-        /* ===== TEA SHOP ===== */
+        /* ===== SHOP ===== */
         .shop-section {
             position: relative;
             z-index: 1;
@@ -752,7 +749,6 @@
             color: #d4787a;
         }
 
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 600px) {
             .game-wrapper {
                 padding: 0.8rem;
@@ -961,3 +957,613 @@
             <p class="about-text">
                 Наш маскот — <strong>Елена Головач</strong> — харизматичная леди, которая олицетворяет душу бренда. Она отвечает за душевность, традиции и уют, который мы вкладываем в каждую упаковку чая.
             </p>
+
+            <div class="mascots">
+                <div class="mascot">
+                    <div class="avatar">🐴</div>
+                    <div class="name">Конь Чай</div>
+                    <div class="role">символ бренда</div>
+                </div>
+                <div class="mascot">
+                    <div class="avatar">👩</div>
+                    <div class="name">Елена Головач</div>
+                    <div class="role">хранительница уюта</div>
+                </div>
+            </div>
+
+            <div class="creators-line">
+                <strong>Федя</strong> отвечает за качество, <strong>Рома</strong> — за дизайн и атмосферу.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACTS ===== -->
+    <section class="contacts-section" id="contacts">
+        <div class="contacts-inner">
+            <h2>Свяжитесь с нами</h2>
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <span class="icon">📧</span>
+                    <div class="info">
+                        <span class="label">Email</span>
+                        <a href="mailto:hello@konchay.ru" class="value">hello@konchay.ru</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📱</span>
+                    <div class="info">
+                        <span class="label">Telegram</span>
+                        <a href="#" class="value">@konchay_tea</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <div class="info">
+                        <span class="label">Телефон</span>
+                        <span class="value">+7 (999) 123-45-67</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 «Конь Чай» — натуральный травяной чай с душой. Сделано с <span class="heart">❤</span> в России.</p>
+        <p style="font-size: 0.7rem; opacity: 0.5; margin-top: 0.3rem;">Все права защищены. Чай — это не просто напиток, это состояние.</p>
+    </footer>
+
+    <script>
+        // ===== AMBIENT PARTICLES =====
+        (function initAmbient() {
+            const canvas = document.getElementById('ambient-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            const particles = [];
+            const count = 50;
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.size = Math.random() * 2.5 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.2;
+                    this.speedY = (Math.random() - 0.5) * 0.2 - 0.05;
+                    this.opacity = Math.random() * 0.3 + 0.05;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.reset();
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(139, 107, 77, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ===== TEA CATCHER GAME =====
+        (function initGame() {
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const livesDisplay = document.getElementById('livesDisplay');
+            const highScoreDisplay = document.getElementById('highScoreDisplay');
+            const restartBtn = document.getElementById('restartBtn');
+
+            const CW = 600;
+            const CH = 480;
+            canvas.width = CW;
+            canvas.height = CH;
+
+            let player = { x: CW / 2, y: CH - 50, width: 90, height: 50 };
+            let leaves = [];
+            let score = 0;
+            let lives = 3;
+            let highScore = parseInt(localStorage.getItem('konchayHighScore')) || 0;
+            let gameRunning = true;
+            let gameWin = false;
+            let gameOver = false;
+            let spawnTimer = 0;
+            const spawnInterval = 28;
+            const WIN_SCORE = 30;
+
+            let keys = { left: false, right: false };
+            let mouseX = null;
+            let time = 0;
+
+            highScoreDisplay.textContent = highScore;
+
+            // ===== КРАСИВАЯ ЧАШКА =====
+            function drawBeautifulCup(x, y, w, h) {
+                const cx = x;
+                const cy = y;
+                const hw = w / 2;
+                const hh = h / 2;
+
+                // ---- БЛЮДЦЕ ----
+                ctx.shadowColor = 'rgba(90,62,43,0.08)';
+                ctx.shadowBlur = 12;
+                // Внешняя часть блюдца
+                ctx.beginPath();
+                ctx.ellipse(cx, cy + hh + 2, hw + 16, 10, 0, 0, Math.PI * 2);
+                const saucerGrad = ctx.createRadialGradient(cx - 10, cy + hh, 5, cx, cy + hh, hw + 16);
+                saucerGrad.addColorStop(0, '#f5ede4');
+                saucerGrad.addColorStop(0.5, '#e8d5b5');
+                saucerGrad.addColorStop(0.8, '#d4b896');
+                saucerGrad.addColorStop(1, '#bfa080');
+                ctx.fillStyle = saucerGrad;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(90,62,43,0.12)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Внутренняя часть блюдца
+                ctx.beginPath();
+                ctx.ellipse(cx, cy + hh + 2, hw + 6, 6, 0, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(90,62,43,0.06)';
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+
+                // ---- ТЕНЬ ОТ ЧАШКИ ----
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = 'rgba(90,62,43,0.1)';
+                ctx.beginPath();
+                ctx.ellipse(cx + 4, cy + hh - 6, hw - 8, 8, 0, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(90,62,43,0.06)';
+                ctx.fill();
+
+                // ---- ТЕЛО ЧАШКИ ----
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = 'rgba(90,62,43,0.08)';
+
+                // Основная форма чашки (трапеция с закруглениями)
+                const topW = hw * 1.6;
+                const bottomW = hw * 1.1;
+                const topY = cy - hh + 4;
+                const bottomY = cy + hh - 8;
+
+                ctx.beginPath();
+                ctx.moveTo(cx - topW / 2, topY);
+                ctx.quadraticCurveTo(cx - topW / 2 - 2, topY + 4, cx - topW / 2 + 2, topY + 8);
+                ctx.lineTo(cx - bottomW / 2, bottomY);
+                ctx.quadraticCurveTo(cx - bottomW / 2 - 2, bottomY + 4, cx - bottomW / 2 + 4, bottomY + 6);
+                ctx.lineTo(cx + bottomW / 2 - 4, bottomY + 6);
+                ctx.quadraticCurveTo(cx + bottomW / 2 + 2, bottomY + 4, cx + bottomW / 2, bottomY);
+                ctx.lineTo(cx + topW / 2 - 2, topY + 8);
+                ctx.quadraticCurveTo(cx + topW / 2 + 2, topY + 4, cx + topW / 2, topY);
+                ctx.closePath();
+
+                const cupGrad = ctx.createLinearGradient(cx - topW / 2, topY, cx + topW / 2, bottomY);
+                cupGrad.addColorStop(0, '#f8f0e6');
+                cupGrad.addColorStop(0.15, '#efe2d0');
+                cupGrad.addColorStop(0.4, '#e8d5b5');
+                cupGrad.addColorStop(0.7, '#d4b896');
+                cupGrad.addColorStop(0.9, '#c4a888');
+                cupGrad.addColorStop(1, '#b89878');
+                ctx.fillStyle = cupGrad;
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(90,62,43,0.08)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // ---- КАЙМА ПО КРАЮ ----
+                ctx.beginPath();
+                ctx.ellipse(cx, topY + 2, topW / 2, 6, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(90,62,43,0.06)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // ---- ЧАЙ ВНУТРИ ----
+                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                ctx.ellipse(cx, topY + 8, topW / 2 - 10, 7, 0, 0, Math.PI * 2);
+                const teaGrad = ctx.createRadialGradient(cx - 8, topY + 6, 2, cx, topY + 8, topW / 2 - 6);
+                teaGrad.addColorStop(0, '#8b6b4d');
+                teaGrad.addColorStop(0.4, '#7a5a3d');
+                teaGrad.addColorStop(0.7, '#6a4a30');
+                teaGrad.addColorStop(1, '#4a3a2a');
+                ctx.fillStyle = teaGrad;
+                ctx.fill();
+
+                // Блик на чае
+                ctx.beginPath();
+                ctx.ellipse(cx - 12, topY + 5, 12, 3, -0.2, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                ctx.fill();
+
+                // ---- РУЧКА ----
+                ctx.shadowBlur = 4;
+                ctx.shadowColor = 'rgba(90,62,43,0.06)';
+                ctx.beginPath();
+                // Левая ручка
+                ctx.moveTo(cx - topW / 2 + 6, topY + 16);
+                ctx.quadraticCurveTo(cx - topW / 2 - 20, topY + 20, cx - topW / 2 + 4, topY + 32);
+                ctx.quadraticCurveTo(cx - topW / 2 + 10, topY + 36, cx - topW / 2 + 8, topY + 30);
+                ctx.strokeStyle = '#d4b896';
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                // Правая ручка
+                ctx.beginPath();
+                ctx.moveTo(cx + topW / 2 - 6, topY + 16);
+                ctx.quadraticCurveTo(cx + topW / 2 + 20, topY + 20, cx + topW / 2 - 4, topY + 32);
+                ctx.quadraticCurveTo(cx + topW / 2 - 10, topY + 36, cx + topW / 2 - 8, topY + 30);
+                ctx.strokeStyle = '#d4b896';
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                // ---- ПАР ----
+                ctx.shadowBlur = 0;
+                const time = Date.now() / 1000;
+                for (let i = 0; i < 4; i++) {
+                    const px = cx - 16 + i * 12 + Math.sin(time * 1.2 + i * 1.8) * 4;
+                    const py = topY - 8 - i * 6 + Math.sin(time * 0.9 + i * 1.2) * 3;
+                    const size = 5 + i * 2;
+                    const alpha = 0.12 - i * 0.02;
+                    ctx.beginPath();
+                    ctx.arc(px, py, size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+                    ctx.fill();
+                }
+
+                // ---- УЗОР НА ЧАШКЕ (золотая полоска) ----
+                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                ctx.ellipse(cx, cy + 2, hw * 0.7, 4, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(196,154,108,0.15)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Точки на полоске
+                for (let i = 0; i < 8; i++) {
+                    const angle = (i / 8) * Math.PI * 2;
+                    const dx = Math.cos(angle) * hw * 0.65;
+                    const dy = Math.sin(angle) * 3.5;
+                    ctx.beginPath();
+                    ctx.arc(cx + dx, cy + 2 + dy, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(196,154,108,0.12)';
+                    ctx.fill();
+                }
+
+                ctx.shadowBlur = 0;
+            }
+
+            // ===== ЛИСТОЧЕК =====
+            class Leaf {
+                constructor() {
+                    this.x = Math.random() * (CW - 40) + 20;
+                    this.y = -30;
+                    this.size = 18 + Math.random() * 14;
+                    this.speed = 1.2 + Math.random() * 2;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.05;
+                    const emojis = ['🍃', '🌿', '☘️', '🍀', '🌱'];
+                    this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    this.caught = false;
+                    this.wobble = Math.random() * 100;
+                    this.wobbleSpeed = 0.02 + Math.random() * 0.02;
+                    this.wobbleAmount = 0.3 + Math.random() * 0.5;
+                }
+
+                update() {
+                    this.y += this.speed;
+                    this.rotation += this.rotSpeed;
+                    this.wobble += this.wobbleSpeed;
+                    this.x += Math.sin(this.wobble) * this.wobbleAmount;
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    const s = this.size;
+                    ctx.font = `${s}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.shadowColor = 'rgba(90,62,43,0.08)';
+                    ctx.shadowBlur = 6;
+                    ctx.fillText(this.emoji, 0, 0);
+                    ctx.restore();
+                }
+
+                getBounds() {
+                    const s = this.size * 0.55;
+                    return { x: this.x - s, y: this.y - s, w: s * 2, h: s * 2 };
+                }
+            }
+
+            // Проверка столкновений
+            function rectCollide(r1, r2) {
+                return r1.x < r2.x + r2.w && r1.x + r1.w > r2.x &&
+                    r1.y < r2.y + r2.h && r1.y + r1.h > r2.y;
+            }
+
+            // Сброс игры
+            function resetGame() {
+                leaves = [];
+                score = 0;
+                lives = 3;
+                gameRunning = true;
+                gameWin = false;
+                gameOver = false;
+                spawnTimer = 0;
+                player.x = CW / 2;
+                updateUI();
+            }
+
+            function updateUI() {
+                scoreDisplay.textContent = score;
+                livesDisplay.textContent = lives;
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem('konchayHighScore', String(highScore));
+                    highScoreDisplay.textContent = highScore;
+                }
+            }
+
+            function endGame(win) {
+                gameRunning = false;
+                if (win) {
+                    gameWin = true;
+                    gameOver = false;
+                } else {
+                    gameOver = true;
+                    gameWin = false;
+                }
+            }
+
+            // Обновление игры
+            function update() {
+                if (!gameRunning) return;
+
+                time++;
+
+                // Движение игрока
+                if (keys.left && player.x - player.width / 2 > 0) {
+                    player.x -= 5.5;
+                }
+                if (keys.right && player.x + player.width / 2 < CW) {
+                    player.x += 5.5;
+                }
+                if (mouseX !== null) {
+                    const targetX = Math.max(player.width / 2, Math.min(CW - player.width / 2, mouseX));
+                    player.x += (targetX - player.x) * 0.1;
+                }
+
+                // Спавн листьев
+                spawnTimer++;
+                if (spawnTimer >= spawnInterval) {
+                    spawnTimer = 0;
+                    if (leaves.length < 18) {
+                        leaves.push(new Leaf());
+                    }
+                }
+
+                const playerRect = {
+                    x: player.x - player.width / 2 + 10,
+                    y: player.y - player.height / 2 + 10,
+                    w: player.width - 20,
+                    h: player.height - 18
+                };
+
+                for (let i = leaves.length - 1; i >= 0; i--) {
+                    const leaf = leaves[i];
+                    leaf.update();
+                    const leafRect = leaf.getBounds();
+
+                    if (rectCollide(playerRect, leafRect) && !leaf.caught) {
+                        leaf.caught = true;
+                        score++;
+                        updateUI();
+                        leaves.splice(i, 1);
+                        if (score >= WIN_SCORE) {
+                            endGame(true);
+                            return;
+                        }
+                        continue;
+                    }
+
+                    if (leaf.y - leaf.size > CH) {
+                        leaves.splice(i, 1);
+                        lives--;
+                        updateUI();
+                        if (lives <= 0) {
+                            endGame(false);
+                            return;
+                        }
+                        continue;
+                    }
+                }
+            }
+
+            // Отрисовка игры
+            function draw() {
+                ctx.clearRect(0, 0, CW, CH);
+
+                // ---- ФОН ----
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, CH);
+                bgGrad.addColorStop(0, '#d5c8b8');
+                bgGrad.addColorStop(0.4, '#cdbdab');
+                bgGrad.addColorStop(0.7, '#c4b2a0');
+                bgGrad.addColorStop(1, '#b8a690');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, CW, CH);
+
+                // Текстура стола
+                for (let i = 0; i < 10; i++) {
+                    const y = CH - 15 - i * 6;
+                    ctx.beginPath();
+                    ctx.moveTo(5 + i * 4, y);
+                    ctx.lineTo(CW - 5 - i * 4, y);
+                    ctx.strokeStyle = `rgba(90,62,43,${0.02 + i * 0.005})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+
+                // ---- ЛИСТЬЯ ----
+                ctx.shadowBlur = 0;
+                leaves.forEach(leaf => leaf.draw());
+
+                // ---- ЧАШКА ----
+                drawBeautifulCup(player.x, player.y, player.width, player.height);
+
+                // ---- ПРОГРЕСС-БАР ----
+                const progress = Math.min(score / WIN_SCORE, 1);
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = 'rgba(255,255,255,0.15)';
+                ctx.beginPath();
+                ctx.roundRect(20, 12, 160, 12, 8);
+                ctx.fill();
+                ctx.fillStyle = progress >= 1 ? '#7a9b6e' : '#c49a6c';
+                ctx.beginPath();
+                ctx.roundRect(20, 12, 160 * progress, 12, 8);
+                ctx.fill();
+
+                ctx.fillStyle = 'rgba(90,62,43,0.5)';
+                ctx.font = '8px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${score}/${WIN_SCORE}`, 100, 18);
+
+                // ---- WIN / GAME OVER ----
+                if (!gameRunning) {
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+                    ctx.fillRect(0, 0, CW, CH);
+
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    if (gameWin) {
+                        ctx.font = 'bold 44px "Playfair Display", serif';
+                        ctx.fillStyle = '#5a3e2b';
+                        ctx.shadowColor = 'rgba(255,215,0,0.3)';
+                        ctx.shadowBlur = 30;
+                        ctx.fillText('🎉 Победа!', CW / 2, CH / 2 - 30);
+                        ctx.shadowBlur = 0;
+                        ctx.font = '18px Inter, sans-serif';
+                        ctx.fillStyle = '#8b6b4d';
+                        ctx.fillText(`Собрано ${score} листьев! Настоящий чайный мастер ☕`, CW / 2, CH / 2 + 40);
+                    } else if (gameOver) {
+                        ctx.font = 'bold 44px "Playfair Display", serif';
+                        ctx.fillStyle = '#8b6b4d';
+                        ctx.shadowColor = 'rgba(139,107,77,0.2)';
+                        ctx.shadowBlur = 20;
+                        ctx.fillText('😢 Ой...', CW / 2, CH / 2 - 30);
+                        ctx.shadowBlur = 0;
+                        ctx.font = '18px Inter, sans-serif';
+                        ctx.fillStyle = '#8b6b4d';
+                        ctx.fillText(`Собрано ${score} листьев. Попробуй ещё раз!`, CW / 2, CH / 2 + 40);
+                    }
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            // ===== ИГРОВОЙ ЦИКЛ =====
+            function gameLoop() {
+                update();
+                draw();
+                requestAnimationFrame(gameLoop);
+            }
+
+            // ===== УПРАВЛЕНИЕ =====
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'Left' || e.key === 'a' || e.key === 'A') {
+                    e.preventDefault();
+                    keys.left = true;
+                }
+                if (e.key === 'ArrowRight' || e.key === 'Right' || e.key === 'd' || e.key === 'D') {
+                    e.preventDefault();
+                    keys.right = true;
+                }
+                if (e.key === 'r' || e.key === 'R') resetGame();
+            });
+
+            document.addEventListener('keyup', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'Left' || e.key === 'a' || e.key === 'A') {
+                    e.preventDefault();
+                    keys.left = false;
+                }
+                if (e.key === 'ArrowRight' || e.key === 'Right' || e.key === 'd' || e.key === 'D') {
+                    e.preventDefault();
+                    keys.right = false;
+                }
+            });
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const x = (e.clientX - rect.left) * scaleX;
+                mouseX = Math.max(0, Math.min(CW, x));
+            });
+
+            canvas.addEventListener('mouseleave', () => { mouseX = null; });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const touch = e.touches[0];
+                const x = (touch.clientX - rect.left) * scaleX;
+                mouseX = Math.max(0, Math.min(CW, x));
+            });
+
+            canvas.addEventListener('touchend', () => { mouseX = null; });
+
+            restartBtn.addEventListener('click', resetGame);
+
+            canvas.addEventListener('click', () => {
+                if (!gameRunning) resetGame();
+            });
+
+            // ---- РАСШИРЕНИЕ roundRect ----
+            if (!CanvasRenderingContext2D.prototype.roundRect) {
+                CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                    if (r > w / 2) r = w / 2;
+                    if (r > h / 2) r = h / 2;
+                    this.moveTo(x + r, y);
+                    this.lineTo(x + w - r, y);
+                    this.quadraticCurveTo(x + w, y, x + w, y + r);
+                    this.lineTo(x + w, y + h - r);
+                    this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                    this.lineTo(x + r, y + h);
+                    this.quadraticCurveTo(x, y + h, x, y + h - r);
+                    this.lineTo(x, y + r);
+                    this.quadraticCurveTo(x, y, x + r, y);
+                    this.closePath();
+                    return this;
+                };
+            }
+
+            resetGame();
+            gameLoop();
+        })();
+    </script>
+
+</body>
+</html>
