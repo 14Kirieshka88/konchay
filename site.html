@@ -23,6 +23,8 @@
             --text-light: #f5ede4;
             --green: #7a9b6e;
             --green-light: #a8c49a;
+            --red: #c0392b;
+            --red-light: #e74c3c;
         }
 
         html {
@@ -728,6 +730,254 @@
             color: var(--gold);
         }
 
+        /* ===== CHECKOUT MODAL ===== */
+        .checkout-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .checkout-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .checkout-modal {
+            background: var(--cream);
+            border-radius: 40px;
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .checkout-modal .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--tea-brown);
+            background: none;
+            border: none;
+            transition: transform 0.3s;
+            line-height: 1;
+        }
+
+        .checkout-modal .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .checkout-modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--tea-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .checkout-modal .order-summary {
+            background: rgba(255,255,255,0.4);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .checkout-modal .order-summary .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            font-size: 0.95rem;
+        }
+
+        .checkout-modal .order-summary .total {
+            border-top: 2px solid rgba(139,107,77,0.15);
+            padding-top: 0.6rem;
+            margin-top: 0.3rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--tea-dark);
+        }
+
+        .checkout-modal .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .checkout-modal .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--tea-brown);
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .checkout-modal .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(139,107,77,0.15);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.6);
+            transition: border-color 0.3s;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+        }
+
+        .checkout-modal .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .checkout-modal .form-group input::placeholder {
+            color: rgba(139,107,77,0.3);
+        }
+
+        .checkout-modal .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .checkout-modal .pay-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--tea-dark);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.5rem;
+        }
+
+        .checkout-modal .pay-btn:hover {
+            background: var(--gold);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        .checkout-modal .pay-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== RESULT MODAL ===== */
+        .result-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-overlay.active {
+            display: flex;
+        }
+
+        .result-modal {
+            background: var(--cream);
+            border-radius: 40px;
+            padding: 3rem 2.5rem;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .result-modal .result-icon {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--tea-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-modal p {
+            color: var(--tea-brown);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .result-modal .result-details {
+            background: rgba(255,255,255,0.4);
+            border-radius: 12px;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--tea-brown);
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .result-modal .result-btn {
+            padding: 0.7rem 2.5rem;
+            background: var(--tea-dark);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .result-modal .result-btn:hover {
+            background: var(--gold);
+            color: var(--text-dark);
+            transform: scale(1.03);
+        }
+
+        .result-modal .result-btn.green {
+            background: var(--green);
+        }
+
+        .result-modal .result-btn.green:hover {
+            background: var(--green-light);
+            color: var(--text-dark);
+        }
+
+        .result-modal .result-btn.red {
+            background: var(--red);
+        }
+
+        .result-modal .result-btn.red:hover {
+            background: var(--red-light);
+        }
+
         /* ===== FOOTER ===== */
         .footer {
             position: relative;
@@ -806,6 +1056,12 @@
                 font-size: 0.9rem;
             }
             .tea-grid {
+                grid-template-columns: 1fr;
+            }
+            .checkout-modal {
+                padding: 1.5rem;
+            }
+            .checkout-modal .form-row {
                 grid-template-columns: 1fr;
             }
         }
@@ -908,43 +1164,107 @@
     <section class="shop-section" id="shop">
         <div class="shop-inner">
             <h2>🌿 Наш чай</h2>
-            <p class="shop-subtitle">Натуральные травяные сборы, собранные с любовью</p>
+            <p class="shop-subtitle">Натуральные травяные сборы, собранные с любовью — 1199 ₽ за 100 г</p>
 
             <div class="tea-grid">
-                <div class="tea-card">
+                <div class="tea-card" data-tea="Мятный бриз" data-price="1199">
                     <div class="tea-icon">🌱</div>
                     <div class="tea-name">Мятный бриз</div>
                     <div class="tea-desc">Освежающий сбор из мяты, мелиссы и лимонника. Идеален для вечернего расслабления.</div>
-                    <div class="tea-price">590 ₽ <span>/ 100 г</span></div>
-                    <button class="buy-btn" onclick="alert('Спасибо за заказ! Мы свяжемся с вами для оформления.')">Купить</button>
+                    <div class="tea-price">1 199 ₽ <span>/ 100 г</span></div>
+                    <button class="buy-btn" onclick="openCheckout('Мятный бриз', 1199)">Купить</button>
                 </div>
 
-                <div class="tea-card">
+                <div class="tea-card" data-tea="Цветочный сон" data-price="1199">
                     <div class="tea-icon">🌸</div>
                     <div class="tea-name">Цветочный сон</div>
                     <div class="tea-desc">Нежный букет из ромашки, липы и лаванды. Помогает успокоиться и настроиться на сон.</div>
-                    <div class="tea-price">650 ₽ <span>/ 100 г</span></div>
-                    <button class="buy-btn" onclick="alert('Спасибо за заказ! Мы свяжемся с вами для оформления.')">Купить</button>
+                    <div class="tea-price">1 199 ₽ <span>/ 100 г</span></div>
+                    <button class="buy-btn" onclick="openCheckout('Цветочный сон', 1199)">Купить</button>
                 </div>
 
-                <div class="tea-card">
+                <div class="tea-card" data-tea="Лесной сбор" data-price="1199">
                     <div class="tea-icon">🍂</div>
                     <div class="tea-name">Лесной сбор</div>
                     <div class="tea-desc">Тёплый чай из иван-чая, зверобоя и шиповника. Бодрит и дарит энергию природы.</div>
-                    <div class="tea-price">720 ₽ <span>/ 100 г</span></div>
-                    <button class="buy-btn" onclick="alert('Спасибо за заказ! Мы свяжемся с вами для оформления.')">Купить</button>
+                    <div class="tea-price">1 199 ₽ <span>/ 100 г</span></div>
+                    <button class="buy-btn" onclick="openCheckout('Лесной сбор', 1199)">Купить</button>
                 </div>
 
-                <div class="tea-card">
+                <div class="tea-card" data-tea="Цитрусовый микс" data-price="1199">
                     <div class="tea-icon">🍊</div>
                     <div class="tea-name">Цитрусовый микс</div>
                     <div class="tea-desc">Яркое сочетание цедры апельсина, лимона и имбиря. Взбадривает и поднимает настроение.</div>
-                    <div class="tea-price">540 ₽ <span>/ 100 г</span></div>
-                    <button class="buy-btn" onclick="alert('Спасибо за заказ! Мы свяжемся с вами для оформления.')">Купить</button>
+                    <div class="tea-price">1 199 ₽ <span>/ 100 г</span></div>
+                    <button class="buy-btn" onclick="openCheckout('Цитрусовый микс', 1199)">Купить</button>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- ===== CHECKOUT MODAL ===== -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-modal">
+            <button class="close-btn" onclick="closeCheckout()">✕</button>
+            <h2>☕ Оформление заказа</h2>
+            <p style="color: var(--tea-brown); font-weight: 300; margin-bottom: 0.5rem;">Заполните данные для оплаты</p>
+
+            <div class="order-summary">
+                <div class="item">
+                    <span>Товар</span>
+                    <span id="checkoutTeaName">—</span>
+                </div>
+                <div class="item">
+                    <span>Количество</span>
+                    <span>1 уп. (100 г)</span>
+                </div>
+                <div class="total">
+                    <span>Итого</span>
+                    <span id="checkoutTotal">1 199 ₽</span>
+                </div>
+            </div>
+
+            <form id="paymentForm" onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>Номер карты</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Срок действия</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required />
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cardCvv" placeholder="123" maxlength="3" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Имя владельца</label>
+                    <input type="text" id="cardName" placeholder="IVAN IVANOV" required />
+                </div>
+
+                <button type="submit" class="pay-btn" id="payBtn">💳 Оплатить 1 199 ₽</button>
+            </form>
+
+            <p style="font-size: 0.7rem; color: var(--tea-brown); opacity: 0.4; margin-top: 0.8rem; text-align: center;">
+                🔒 Тестовый режим — деньги не списываются
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== RESULT MODAL ===== -->
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-modal">
+            <div class="result-icon" id="resultIcon">✅</div>
+            <h3 id="resultTitle">Оплата прошла!</h3>
+            <p id="resultMessage">Спасибо за заказ! Чай уже готовится к отправке.</p>
+            <div class="result-details" id="resultDetails"></div>
+            <button class="result-btn" id="resultBtn" onclick="closeResult()">Отлично!</button>
+        </div>
+    </div>
 
     <!-- ===== ABOUT ===== -->
     <section class="about-section" id="about">
@@ -1100,14 +1420,12 @@
 
             if (highScoreDisplay) highScoreDisplay.textContent = highScore;
 
-            // ===== КРАСИВАЯ ЧАШКА =====
             function drawBeautifulCup(x, y, w, h) {
                 const cx = x;
                 const cy = y;
                 const hw = w / 2;
                 const hh = h / 2;
 
-                // ---- БЛЮДЦЕ ----
                 ctx.shadowColor = 'rgba(90,62,43,0.08)';
                 ctx.shadowBlur = 12;
                 ctx.beginPath();
@@ -1128,7 +1446,6 @@
                 ctx.fillStyle = 'rgba(255,255,255,0.2)';
                 ctx.fill();
 
-                // ---- ТЕНЬ ОТ ЧАШКИ ----
                 ctx.shadowBlur = 20;
                 ctx.shadowColor = 'rgba(90,62,43,0.1)';
                 ctx.beginPath();
@@ -1136,7 +1453,6 @@
                 ctx.fillStyle = 'rgba(90,62,43,0.06)';
                 ctx.fill();
 
-                // ---- ТЕЛО ЧАШКИ ----
                 ctx.shadowBlur = 8;
                 ctx.shadowColor = 'rgba(90,62,43,0.08)';
 
@@ -1169,14 +1485,12 @@
                 ctx.lineWidth = 1;
                 ctx.stroke();
 
-                // ---- КАЙМА ----
                 ctx.beginPath();
                 ctx.ellipse(cx, topY + 2, topW / 2, 6, 0, 0, Math.PI * 2);
                 ctx.strokeStyle = 'rgba(90,62,43,0.06)';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
 
-                // ---- ЧАЙ ВНУТРИ ----
                 ctx.shadowBlur = 0;
                 ctx.beginPath();
                 ctx.ellipse(cx, topY + 8, topW / 2 - 10, 7, 0, 0, Math.PI * 2);
@@ -1193,7 +1507,6 @@
                 ctx.fillStyle = 'rgba(255,255,255,0.08)';
                 ctx.fill();
 
-                // ---- РУЧКИ ----
                 ctx.shadowBlur = 4;
                 ctx.shadowColor = 'rgba(90,62,43,0.06)';
                 ctx.beginPath();
@@ -1214,7 +1527,6 @@
                 ctx.lineCap = 'round';
                 ctx.stroke();
 
-                // ---- ПАР ----
                 ctx.shadowBlur = 0;
                 const time = Date.now() / 1000;
                 for (let i = 0; i < 4; i++) {
@@ -1228,7 +1540,6 @@
                     ctx.fill();
                 }
 
-                // ---- УЗОР ----
                 ctx.shadowBlur = 0;
                 ctx.beginPath();
                 ctx.ellipse(cx, cy + 2, hw * 0.7, 4, 0, 0, Math.PI * 2);
@@ -1249,7 +1560,6 @@
                 ctx.shadowBlur = 0;
             }
 
-            // ===== ЛИСТОЧЕК =====
             class Leaf {
                 constructor() {
                     this.x = Math.random() * (CW - 40) + 20;
@@ -1480,7 +1790,6 @@
                 requestAnimationFrame(gameLoop);
             }
 
-            // ===== УПРАВЛЕНИЕ =====
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'ArrowLeft' || e.key === 'Left' || e.key === 'a' || e.key === 'A') {
                     e.preventDefault();
@@ -1536,7 +1845,6 @@
                 restartBtn.addEventListener('click', resetGame);
             }
 
-            // ---- roundRect fallback ----
             if (!CanvasRenderingContext2D.prototype.roundRect) {
                 CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
                     if (r > w / 2) r = w / 2;
@@ -1558,6 +1866,260 @@
             resetGame();
             gameLoop();
         })();
+
+        // ===== CHECKOUT SYSTEM =====
+        let selectedTea = '';
+        let selectedPrice = 0;
+
+        function openCheckout(teaName, price) {
+            selectedTea = teaName;
+            selectedPrice = price;
+
+            document.getElementById('checkoutTeaName').textContent = teaName;
+            document.getElementById('checkoutTotal').textContent = price.toLocaleString() + ' ₽';
+            document.querySelector('.pay-btn').textContent = '💳 Оплатить ' + price.toLocaleString() + ' ₽';
+
+            document.getElementById('checkoutOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('paymentForm').reset();
+        }
+
+        function processPayment(e) {
+            e.preventDefault();
+
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCvv = document.getElementById('cardCvv').value;
+            const cardName = document.getElementById('cardName').value.trim();
+
+            // Валидация
+            if (cardNumber.length < 16) {
+                showResult(false, '❌', 'Неверный номер карты',
+                    'Номер карты должен содержать 16 цифр.', 'Попробовать снова');
+                return;
+            }
+
+            if (!cardExpiry.match(/^\d{2}\/\d{2}$/)) {
+                showResult(false, '❌', 'Неверный срок действия',
+                    'Используйте формат MM/YY', 'Попробовать снова');
+                return;
+            }
+
+            if (cardCvv.length < 3) {
+                showResult(false, '❌', 'Неверный CVV код',
+                    'CVV должен содержать 3 цифры.', 'Попробовать снова');
+                return;
+            }
+
+            if (cardName.length < 2) {
+                showResult(false, '❌', 'Введите имя владельца',
+                    'Пожалуйста, введите имя на карте.', 'Попробовать снова');
+                return;
+            }
+
+            // Блокируем кнопку
+            const payBtn = document.getElementById('payBtn');
+            payBtn.disabled = true;
+            payBtn.textContent = '⏳ Обработка...';
+
+            // Имитация обработки платежа
+            setTimeout(() => {
+                // Рандомный результат: 60% успех, 40% ошибка
+                const random = Math.random();
+                const lastDigit = parseInt(cardNumber[cardNumber.length - 1]);
+
+                // Разные сценарии ошибок
+                let success = true;
+                let errorType = '';
+
+                if (random < 0.25) {
+                    success = false;
+                    errorType = 'insufficient';
+                } else if (random < 0.40) {
+                    success = false;
+                    errorType = 'expired';
+                } else if (random < 0.50 && lastDigit % 2 === 0) {
+                    success = false;
+                    errorType = 'fraud';
+                } else if (random > 0.92) {
+                    success = false;
+                    errorType = 'network';
+                }
+
+                // Особый случай: если номер заканчивается на 0 — всегда ошибка
+                if (lastDigit === 0) {
+                    success = false;
+                    errorType = 'insufficient';
+                }
+
+                // Особый случай: если номер заканчивается на 7 — всегда успех
+                if (lastDigit === 7) {
+                    success = true;
+                }
+
+                payBtn.disabled = false;
+                payBtn.textContent = '💳 Оплатить ' + selectedPrice.toLocaleString() + ' ₽';
+
+                if (success) {
+                    // Успешная оплата
+                    const orderId = 'CH' + Date.now().toString().slice(-8);
+                    showResult(true, '✅', 'Оплата прошла успешно!',
+                        `Заказ #${orderId} оформлен. Спасибо за покупку чая «${selectedTea}»!\n\nЧай будет отправлен в ближайшее время.`,
+                        'Отлично!', true);
+                    closeCheckout();
+                } else {
+                    // Ошибки
+                    let icon = '❌';
+                    let title = 'Ошибка оплаты';
+                    let message = '';
+
+                    switch(errorType) {
+                        case 'insufficient':
+                            icon = '💳';
+                            title = 'Недостаточно средств';
+                            message = 'На вашем счёте недостаточно средств для оплаты. Попробуйте другую карту.';
+                            break;
+                        case 'expired':
+                            icon = '📅';
+                            title = 'Срок действия истёк';
+                            message = 'Срок действия вашей карты истёк. Используйте другую карту.';
+                            break;
+                        case 'fraud':
+                            icon = '🔒';
+                            title = 'Подозрение на мошенничество';
+                            message = 'Платёж заблокирован системой безопасности. Проверьте данные карты.';
+                            break;
+                        case 'network':
+                            icon = '🌐';
+                            title = 'Ошибка соединения';
+                            message = 'Не удалось обработать платеж из-за проблем с сетью. Попробуйте ещё раз.';
+                            break;
+                        default:
+                            icon = '❌';
+                            title = 'Ошибка оплаты';
+                            message = 'Произошла неизвестная ошибка. Попробуйте другую карту.';
+                    }
+
+                    showResult(false, icon, title, message, 'Попробовать снова');
+                }
+            }, 1500 + Math.random() * 1000);
+        }
+
+        function showResult(success, icon, title, message, btnText, isSuccess = false) {
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultMessage').textContent = message;
+
+            const details = document.getElementById('resultDetails');
+            if (success) {
+                details.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;padding:0.2rem 0;">
+                        <span>Товар</span>
+                        <span>${selectedTea}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:0.2rem 0;">
+                        <span>Сумма</span>
+                        <span>${selectedPrice.toLocaleString()} ₽</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-top:1px solid rgba(139,107,77,0.1);margin-top:0.3rem;padding-top:0.3rem;">
+                        <span>Статус</span>
+                        <span style="color:#27ae60;">✅ Оплачен</span>
+                    </div>
+                `;
+            } else {
+                details.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;padding:0.2rem 0;">
+                        <span>Товар</span>
+                        <span>${selectedTea}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:0.2rem 0;">
+                        <span>Сумма</span>
+                        <span>${selectedPrice.toLocaleString()} ₽</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-top:1px solid rgba(139,107,77,0.1);margin-top:0.3rem;padding-top:0.3rem;">
+                        <span>Статус</span>
+                        <span style="color:#e74c3c;">❌ Отклонён</span>
+                    </div>
+                `;
+            }
+
+            const resultBtn = document.getElementById('resultBtn');
+            resultBtn.textContent = btnText || (success ? 'Отлично!' : 'Попробовать снова');
+            resultBtn.className = 'result-btn' + (success ? ' green' : ' red');
+
+            document.getElementById('resultOverlay').classList.add('active');
+
+            // Автоматически закрыть через 5 секунд при успехе
+            if (success) {
+                setTimeout(() => {
+                    closeResult();
+                }, 5000);
+            }
+        }
+
+        function closeResult() {
+            document.getElementById('resultOverlay').classList.remove('active');
+            document.getElementById('paymentForm').reset();
+        }
+
+        // Форматирование номера карты
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            value = value.substring(0, 16);
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            this.value = formatted;
+        });
+
+        // Форматирование срока действия
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                const month = parseInt(value.substring(0, 2));
+                if (month > 12) {
+                    this.value = '12/' + value.substring(2, 4);
+                    return;
+                }
+                this.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            } else {
+                this.value = value;
+            }
+        });
+
+        // Только цифры для CVV
+        document.getElementById('cardCvv').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').substring(0, 3);
+        });
+
+        // Закрытие по клику на оверлей
+        document.getElementById('checkoutOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeCheckout();
+        });
+
+        document.getElementById('resultOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeResult();
+        });
+
+        // Закрытие по ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCheckout();
+                closeResult();
+            }
+        });
+
+        console.log('🍵 Конь Чай — сайт готов!');
+        console.log('💳 Цена чая: 1 199 ₽ за 100 г');
+        console.log('🎲 Оплата: 60% успех, 40% ошибка');
+        console.log('🔢 Карта с 0 в конце — всегда ошибка, с 7 — всегда успех');
     </script>
 
 </body>
